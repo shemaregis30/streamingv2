@@ -1,0 +1,77 @@
+[
+    {
+        "userid": "",
+        "location": "",
+        "liked_movies": [],
+        "user_id": "123456789",
+        "email": "user@example.com",
+        "name": "John Doe",
+        "profile_picture": "https://example.com/profile.jpg",
+        "subscription": {
+            "plan": "Premium",
+            "price": 19.99,
+            "currency": "USD",
+            "status": "Active",
+            "renewal_date": "2025-02-20"
+        },
+        "preferences": {
+            "language": "English",
+            "subtitles": true,
+            "subtitle_language": "Spanish",
+            "autoplay_next_episode": true,
+            "video_quality": "4K"
+        },
+        "watch_history": [
+            {
+            "title": "Stranger Things",
+            "episode": "S04E01",
+            "watched_at": "2025-02-03T18:45:00Z",
+            "progress": 100
+            },
+            {
+            "title": "Breaking Bad",
+            "episode": "S02E05",
+            "watched_at": "2025-02-01T21:30:00Z",
+            "progress": 75
+            }
+        ],
+        "watchlist": [
+            {
+            "title": "The Witcher",
+            "type": "TV Show",
+            "added_at": "2025-02-04T14:00:00Z"
+            },
+            {
+            "title": "Inception",
+            "type": "Movie",
+            "added_at": "2025-01-29T10:15:00Z"
+            }
+        ],
+        "profiles": [
+            {
+            "profile_id": "987654321",
+            "name": "John",
+            "age_restriction": "18+",
+            "preferred_genres": ["Sci-Fi", "Thriller", "Drama"]
+            },
+            {
+            "profile_id": "112233445",
+            "name": "Kid's Profile",
+            "age_restriction": "PG",
+            "preferred_genres": ["Animation", "Family", "Adventure"]
+            }
+        ],
+        "device_usage": [
+            {
+            "device": "iPhone 15",
+            "last_used": "2025-02-03T20:00:00Z",
+            "location": "New York, USA"
+            },
+            {
+            "device": "Samsung Smart TV",
+            "last_used": "2025-02-02T22:15:00Z",
+            "location": "Los Angeles, USA"
+            }
+        ]
+    }
+]

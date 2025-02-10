@@ -1,95 +1,77 @@
+'use client'
 import Image from "next/image";
 import styles from "./page.module.css";
+import Banner from "@/components/images/Banner";
+import MovieShowcase, { MovieShowcaseTall } from "@/components/sections/MovieShowcase";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/auth/firebase";
+import { useState, useEffect } from "react";
+import { useActiveUser } from "@/context/userContext";
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+  const [signedIn, setSignedIn] = useState(null)
+  const {activeUser, setActiveUser} = useActiveUser()
+    useEffect(() => {
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          // User is signed in, see docs for a list of available properties
+          // https://firebase.google.com/docs/reference/js/auth.user
+          const uid = user.uid;
+          // ...
+          // console.log(uid)
+          setSignedIn(true)
+          setActiveUser(uid)
+        } else {
+          console.log("signed out")
+          setSignedIn(false)
+        }
+      });
+    }, [signedIn])
+    if(signedIn === null){
+      return <div>Loading</div>
+    }
+    if(signedIn == false){
+      window.location.href = '/login'
+    }
+    if(signedIn){
+      return (
+        <div style={{
+          width: '100%',
+          height: '100vh',
+          overflowY: 'scroll',
+          overflowX: 'hidden'
+        }}>
+          <HomePage />
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+      )
+    }
 }
+
+
+function HomePage(){
+  return(
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      width: "100%",
+      gap: '10px'
+    }}>
+      <Banner />
+      <MovieShowcase />
+      <MovieShowcase />
+      <MovieShowcase />
+      <MovieShowcase />
+      <MovieShowcaseTall />
+      <MovieShowcase />
+      <MovieShowcase />
+      <MovieShowcase />
+      <MovieShowcase />
+    </div>
+  )
+}
+
+
+
+
+
+
