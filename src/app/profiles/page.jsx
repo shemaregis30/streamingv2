@@ -48,7 +48,7 @@ function Profiles() {
             justifyContent: 'center'
         }}>
             {data.length > 0 ? data.map((profile, index) => (
-                <Profile key={index} profile={profile} />
+                <Profile key={index} data={profile} profile={profile.name} img={profile.profile_img} name={profile.name}/>
             )) : <p style={{ color: 'white' }}>Loading...</p>}
         </div>
     )

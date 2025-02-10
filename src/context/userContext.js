@@ -1,24 +1,37 @@
-"use client"
+"use client";
 
 import React, { createContext, useState, useContext } from "react";
 
-const ActiveUser = createContext();
 
-export const ActiveUserProvider = ({ children }) => {
+const ActiveUserContext = createContext();
+const ActiveProfileContext = createContext();
+
+
+export const UserProfileProvider = ({ children }) => {
   const [activeUser, setActiveUser] = useState(null);
+  const [activeProfile, setActiveProfile] = useState(null);
 
   return (
-    <ActiveUser.Provider value={{ activeUser, setActiveUser }}>
-      {children}
-    </ActiveUser.Provider>
+    <ActiveUserContext.Provider value={{ activeUser, setActiveUser }}>
+      <ActiveProfileContext.Provider value={{ activeProfile, setActiveProfile }}>
+        {children}
+      </ActiveProfileContext.Provider>
+    </ActiveUserContext.Provider>
   );
 };
 
-// Create a custom hook for easier usage
 export const useActiveUser = () => {
-  const context = useContext(ActiveUser);
+  const context = useContext(ActiveUserContext);
   if (!context) {
-    throw new Error("useActiveNumber must be used within an ActiveUserProvider");
+    throw new Error("useActiveUser must be used within a UserProfileProvider");
+  }
+  return context;
+};
+
+export const useActiveProfile = () => {
+  const context = useContext(ActiveProfileContext);
+  if (!context) {
+    throw new Error("useActiveProfile must be used within a UserProfileProvider");
   }
   return context;
 };

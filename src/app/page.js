@@ -6,11 +6,13 @@ import MovieShowcase, { MovieShowcaseTall } from "@/components/sections/MovieSho
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/auth/firebase";
 import { useState, useEffect } from "react";
-import { useActiveUser } from "@/context/userContext";
+import { useActiveProfile, useActiveUser } from "@/context/userContext";
+import React from "react";
 
 export default function Home() {
   const [signedIn, setSignedIn] = useState(null)
   const {activeUser, setActiveUser} = useActiveUser()
+  const {activeProfile,setActiveProfile} = useActiveProfile()
     useEffect(() => {
       onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -34,6 +36,8 @@ export default function Home() {
       window.location.href = '/login'
     }
     if(signedIn){
+      const profile = localStorage.getItem("userData")
+      console.log(JSON.parse(profile))
       return (
         <div style={{
           width: '100%',

@@ -29,6 +29,10 @@ function MoviesSection(){
             <Movie />
             <Movie />
             <Movie />
+            <Movie />
+            <Movie />
+            <Movie />
+            <Movie />
         </div>
     )
 }
@@ -46,7 +50,7 @@ function Movie(){
                         objectFit: 'cover',
                         borderRadius: '10px'
                     }}
-                    src='https://thumbnails.cbsig.net/_x/w1200/CBS_Production_Entertainment_VMS/2023/05/04/2202473539626/MIDR1_US_2023_Amazon_1920x1080_2538342_1920x1080.jpg'
+                    src='https://www.theknightnews.com/wp-content/uploads/2022/08/ms-marvel.jpeg'
                 />
                 <div style={{
                     display: 'flex',
@@ -110,7 +114,7 @@ function MovieTall(){
                         objectFit: 'cover',
                         borderRadius: '10px'
                     }}
-                    src='https://thumbnails.cbsig.net/_x/w1200/CBS_Production_Entertainment_VMS/2023/05/04/2202473539626/MIDR1_US_2023_Amazon_1920x1080_2538342_1920x1080.jpg'
+                    src='hhttps://www.theknightnews.com/wp-content/uploads/2022/08/ms-marvel.jpeg'
                 />
                 <div style={{
                     display: 'flex',
