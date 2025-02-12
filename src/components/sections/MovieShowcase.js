@@ -45,8 +45,8 @@ function Movie(){
         }}>
                 <img 
                     style={{
-                        height: '100px',
-                        width: '200px',
+                        height: '150px',
+                        width: '255px',
                         objectFit: 'cover',
                         borderRadius: '10px'
                     }}
@@ -110,11 +110,11 @@ function MovieTall(){
                 <img 
                     style={{
                         height: '80vh',
-                        width: '200px',
+                        width: '500px',
                         objectFit: 'cover',
                         borderRadius: '10px'
                     }}
-                    src='hhttps://www.theknightnews.com/wp-content/uploads/2022/08/ms-marvel.jpeg'
+                    src='https://m.media-amazon.com/images/M/MV5BMjYyNWIxZjItNzdkMC00Zjc5LWFiZDAtMzRiYmJiZDZmNTZkXkEyXkFqcGc@._V1_.jpg'
                 />
                 <div style={{
                     display: 'flex',

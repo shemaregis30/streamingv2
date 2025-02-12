@@ -16,13 +16,33 @@ import Movies from '@/assets/Movies.png'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from '@/auth/firebase'
+import { auth, db } from '@/auth/firebase'
 import { useActiveUser } from '@/context/userContext'
+import { getUser } from '@/app/page'
+import { doc, getDoc } from 'firebase/firestore'
+
+async function getProfiles(user) {
+    if (!user) return []; // Return empty array instead of null
+
+    try {
+        const ref = doc(db, 'users', user);
+        const docSnap = await getDoc(ref);
+        return docSnap.exists() ? docSnap.data()?.profiles || [] : [];
+    } catch (error) {
+        console.error("Error fetching profiles:", error);
+        return [];
+    }
+}
+
+
+
+
 function SideNav() {
     const searchTerm = usePathname()
     const [signedIn, setSignedIn] = useState(null)
     const {activeUser, setActiveUser} = useActiveUser()
-
+    const profile = window.localStorage.getItem("userData")
+    const [data, setData] = useState([]);
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -39,6 +59,12 @@ function SideNav() {
       }
     });
   }, [signedIn])
+  useEffect(() => {
+            if (activeUser) {
+                getProfiles(activeUser).then(setData);
+                
+            }
+        }, [activeUser]);
   if(signedIn === null){
     return <div>Loading</div>
   }
@@ -46,6 +72,8 @@ function SideNav() {
     return <div></div>
   }
   if(signedIn){ 
+    const profile = JSON.parse(localStorage.getItem("userData"))
+    console.log(profile)
     return (
         <div style={{
             height: '100vh',
@@ -56,7 +84,11 @@ function SideNav() {
             gap: '10px',
             padding: '10px 7px'
         }}>
-        <Logo />
+        {
+            data.filter(item => profile && item.name === profile.name).map((logo, key) => {
+                return <Logo key={key} src={logo.profile_img}/>
+            })
+        }
         <SearchBar />
         <div>
             <NavBtn isActive={searchTerm == '/' ? true : false} src={Home} href='/' title="Home"/>
@@ -148,7 +180,7 @@ function NavBtn(props){
     )
 }
 
-function Logo(){
+function Logo(props){
     return(
         <div style={{
             display: 'flex',
@@ -173,7 +205,7 @@ function Logo(){
                 }}>Apple TV</p>
             </div>
             <div>
-                <img src='https://wiki.leagueoflegends.com/en-us/images/thumb/Silco_Arcane_8_Render.png/230px-Silco_Arcane_8_Render.png?b0c6d' style={{
+                <img src={props.src} style={{
                     height: '40px',
                     width: '40px',
                     borderRadius: '4px',
