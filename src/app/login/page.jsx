@@ -117,7 +117,7 @@ function SignUpForm(){
           width: '30vw'
         }}>
           <BigText text="Login"/>
-          <MediumText text="You can sign in if you alreadt have an account, or we'll help you create one"/>
+          <MediumText text="You can sign in if you already have an account, or we'll help you create one"/>
           <input onChange={(e) => {
             setEmail(e.target.value)
           }} style={{

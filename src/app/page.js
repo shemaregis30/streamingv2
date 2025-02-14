@@ -39,6 +39,7 @@ export default function Home() {
   const {activeUser, setActiveUser} = useActiveUser()
   const {activeProfile,setActiveProfile} = useActiveProfile()
   const [data, setData] = useState([]);
+  const [activeAcc, setActiveAcc] = useState(null)
     useEffect(() => {
       onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -66,9 +67,13 @@ export default function Home() {
     if(signedIn == false){
       window.location.href = '/login'
     }
-    if(signedIn){
+    if(signedIn && data.paid == "false"){
+      window.location.href = '/onboarding'
+    }
+    if(signedIn && data.paid == "true"){
       const profile = localStorage.getItem("userData")
       console.log(JSON.parse(profile))
+      console.log()
       return (
         <div style={{
           width: '100%',
@@ -92,15 +97,7 @@ function HomePage(){
       gap: '10px'
     }}>
       <Banner />
-      <MovieShowcase />
-      <MovieShowcase />
-      <MovieShowcase />
-      <MovieShowcase />
-      <MovieShowcaseTall />
-      <MovieShowcase />
-      <MovieShowcase />
-      <MovieShowcase />
-      <MovieShowcase />
+      <MovieShowcase title='New arrivals'/>
     </div>
   )
 }

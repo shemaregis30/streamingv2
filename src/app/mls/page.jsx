@@ -5,10 +5,40 @@ import MovieShowcase from '@/components/sections/MovieShowcase'
 import {MovieShowcaseTall} from '@/components/sections/MovieShowcase'
 import Banner from '@/components/images/Banner'
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/auth/firebase";
+import { auth, db } from "@/auth/firebase";
 import { useState, useEffect } from "react";
+import { useActiveUser } from '@/context/userContext'
+import { doc, getDoc } from 'firebase/firestore'
+
+
+
+
+export async function getUser(user) {
+  if (!user) return null; 
+
+  try {
+      const ref = doc(db, 'users', user);
+      const docSnap = await getDoc(ref);
+
+      if (docSnap.exists()) {
+        console.log(docSnap.data() || [])
+          return docSnap.data() || [];
+      } else {
+          console.error("No such document!");
+          return [];
+      }
+  } catch (error) {
+      console.error("Error fetching profiles:", error);
+      return [];
+  }
+}
+
+
+
 function MlsScreen() {
   const [signedIn, setSignedIn] = useState(null)
+  const {activeUser, setActiveUser} = useActiveUser()
+  const [data, setData] = useState([]);
     
       useEffect(() => {
         onAuthStateChanged(auth, (user) => {
@@ -19,17 +49,27 @@ function MlsScreen() {
             // ...
             console.log(uid)
             setSignedIn(true)
+            setActiveUser(uid)
           } else {
             console.log("signed out")
             setSignedIn(false)
           }
         });
       }, [signedIn])
+      useEffect(() => {
+                  if (activeUser) {
+                      getUser(activeUser).then(setData);
+                      
+                  }
+              }, [activeUser]);
       if(signedIn === null){
         return <div>Loading</div>
       }
       if(signedIn == false){
         window.location.href = '/login'
+      }
+      if(signedIn && data.paid == "false"){
+        window.location.href = '/onboarding'
       }
       if(signedIn){
         return (

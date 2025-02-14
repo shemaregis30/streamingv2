@@ -13,8 +13,8 @@ import { auth } from '@/auth/firebase'
 import { BigText, MediumText, SmallText } from '@/components/text/Texts'
 import Link from 'next/link'
 import Check from '@/assets/Check.png'
-
-
+import { doc, updateDoc } from 'firebase/firestore'
+import { db } from '@/auth/firebase'
 
 
 
@@ -24,6 +24,7 @@ function OnBoarding() {
   const [signedIn, setSignedIn] = useState(null)
   const [payOpen, setPayOpen] = useState(false)
   const [selectedPayPlan, setSelectedPayPlan] = useState({})
+  const [uid, setUid] = useState("")
   const Characters = [
     {
       name: 'Deadpool',
@@ -69,6 +70,7 @@ function OnBoarding() {
         // ...
         // console.log(uid)
         setSignedIn(true)
+        setUid(uid)
       } else {
         console.log("signed out")
         setSignedIn(false)
@@ -114,7 +116,7 @@ function OnBoarding() {
           </div>
           <MediumText text="Apple TV+ is included for 3 months when you purchase an Apple device and redeem the offer within 90 days."/>
           {
-            payOpen ? <Payment data={selectedPayPlan}/> : null
+            payOpen ? <Payment data={selectedPayPlan} uid={uid}/> : null
           }
         </div>
       )
@@ -218,7 +220,7 @@ function Payment(props){
      <CardInput />
      <PaymentFieldInputContainer title="Card holder name" type="text"/>
      <CountrySelector />
-     <PayBtn />
+     <PayBtn uid={props.uid}/>
      <SelectedPlan plan={props.data.name} price={props.data.price}/>
     </div>
   )
@@ -249,9 +251,13 @@ function PaymentFieldInputContainer(props){
   )
 }
 
-const PayBtn = () => {
+const PayBtn = (props) => {
+  const userRef = doc(db, "users", props.uid);
   return (
-    <button onClick={() => {
+    <button onClick={async () => {
+      await updateDoc(userRef, {
+        paid: "true"
+      });
       window.location.href = '/profiles'
     }} style={{
       height: '30px',

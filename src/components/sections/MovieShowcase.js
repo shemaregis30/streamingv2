@@ -1,6 +1,6 @@
 import React from 'react'
-
-function MovieShowcase() {
+import Image from 'next/image'
+function MovieShowcase(props) {
   return (
     <div style={{
         padding: '10px 10px',
@@ -8,7 +8,7 @@ function MovieShowcase() {
         flexDirection: 'column',
         gap: '10px'
     }}>
-      <h5>Up Next</h5>
+      <h5>{props.title}</h5>
       <MoviesSection />
     </div>
   )
@@ -43,14 +43,17 @@ function Movie(){
         <div style={{
             cursor: 'pointer'
         }}>
-                <img 
+                <Image
                     style={{
                         height: '150px',
                         width: '255px',
                         objectFit: 'cover',
                         borderRadius: '10px'
                     }}
-                    src='https://www.theknightnews.com/wp-content/uploads/2022/08/ms-marvel.jpeg'
+                    width={255}
+                    height={150}
+                    src={"/movies/vikings-small-banner.jpg"}
+                    alt='Image'
                 />
                 <div style={{
                     display: 'flex',
