@@ -1,8 +1,21 @@
 'use client'
 
+import { db } from '@/auth/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 import React, { useState, useEffect } from 'react';
 
+async function getBanners(){
+    const ref = collection(db, 'banners')
+    const data = await getDocs(ref)
+    const finalData = data.forEach((doc) => {
+        return doc.data()
+    });
+    return finalData
+}
+
 function Banner() {
+    const data = getBanners().then(console.log('Working'))
+    console.log(data)
     const banners = [
         {
             name: 'Guardians of the Galaxy',
