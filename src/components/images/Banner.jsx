@@ -1,21 +1,23 @@
 'use client'
 
 import { db } from '@/auth/firebase';
+import { useActiveUser } from '@/context/userContext';
 import { collection, getDocs } from 'firebase/firestore';
 import React, { useState, useEffect } from 'react';
 
-async function getBanners(){
-    const ref = collection(db, 'banners')
-    const data = await getDocs(ref)
-    const finalData = data.forEach((doc) => {
-        return doc.data()
-    });
-    return finalData
+async function getBanners() {
+    const ref = collection(db, 'banners');
+    const data = await getDocs(ref);
+    return data.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data()
+    }));
 }
 
 function Banner() {
-    const data = getBanners().then(console.log('Working'))
-    console.log(data)
+    const [banner, setBanners] = useState([]);
+    const { activeUser } = useActiveUser();
+
     const banners = [
         {
             name: 'Guardians of the Galaxy',
@@ -41,17 +43,33 @@ function Banner() {
             studio: 'Warner bros',
             desc: 'When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.'
         }
-    ]
+    ];
+
+    useEffect(() => {
+        if (activeUser) {
+            getBanners()
+                .then((data) => {
+                    console.log("Fetched banners:", data);
+                    setBanners(data);
+                })
+                .catch((error) => {
+                    console.error("Error fetching banners:", error);
+                    setBanners(banners);
+                });
+        }
+    }, [activeUser]);
 
     const [currentIndex, setCurrentIndex] = useState(0);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentIndex(prevIndex => (prevIndex + 1) % banners.length);
-        }, 7000);
+        if (banner.length > 0) {
+            const interval = setInterval(() => {
+                setCurrentIndex(prevIndex => (prevIndex + 1) % banner.length);
+            }, 7000);
 
-        return () => clearInterval(interval);
-    }, []);
+            return () => clearInterval(interval);
+        }
+    }, [banner]);
 
     return (
         <div style={{
@@ -61,7 +79,14 @@ function Banner() {
             display: 'flex',
             position: 'relative'
         }}>
-            <BannerWall image={banners[currentIndex].img} studio={banners[currentIndex].studio}  desc={banners[currentIndex].desc} logo={banners[currentIndex].logo}/>
+            {banner.length > 0 && (
+                <BannerWall
+                    image={`/movies/${banner[currentIndex].banner}`}
+                    studio={banner[currentIndex].studio}
+                    desc={banner[currentIndex].desc}
+                    logo={`/movies/${banner[currentIndex].title_banner}`}
+                />
+            )}
         </div>
     );
 }

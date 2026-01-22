@@ -1,0 +1,43 @@
+{
+    "id": "extraction-2",
+    "title": "Extraction 2",
+    "description": "After barely surviving his grievous wounds from his mission in Dhaka, Tyler Rake is back, and his team is ready to take on their next mission.",
+    "release_year": 2023,
+    "duration": "2h 3m",
+    "genres": ["Action", "Thriller"],
+    "rating": "R",
+    "director": "Sam Hargrave",
+    "cast": [
+      "Chris Hemsworth",
+      "Golshifteh Farahani",
+      "Adam Bessa",
+      "Tornike Gogrichiani"
+    ],
+    "studio": "Netflix",
+    "language": "English",
+    "subtitles": ["English", "Spanish", "French"],
+    "audio": ["English", "Spanish", "French", "German"],
+    "thumbnail": "https://image.tmdb.org/t/p/original/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
+    "background_image": "https://image.tmdb.org/t/p/original/5ik4ATKmNtmJU6AYD0bLm56BCVM.jpg",
+    "trailer": "https://www.youtube.com/watch?v=Y274jZs5s7s",
+    "watch_link": "https://www.netflix.com/title/81098494",
+    "is_trending": true,
+    "is_new": false,
+    "user_ratings": {
+      "average_rating": 8.2,
+      "total_reviews": 12045
+    },
+    "related_movies": [
+      {
+        "id": "extraction",
+        "title": "Extraction",
+        "thumbnail": "https://image.tmdb.org/t/p/original/wwXue0rHRDe6ZB3hKMesHhvxQ3R.jpg"
+      },
+      {
+        "id": "the-gray-man",
+        "title": "The Gray Man",
+        "thumbnail": "https://image.tmdb.org/t/p/original/8cXbitsS6dWQ5gfMTZdorpAAzEH.jpg"
+      }
+    ]
+  }
+  
